@@ -16,9 +16,9 @@
 
 ## 3. Deploy
 
-- [ ] 3.1 Confirm Cloudflare DNS for `nedra.zip`/`www.nedra.zip` still resolves to the lab's public IP (already created, DNS-only) and verify with a direct DNS lookup
-- [ ] 3.2 Add a `nedra-land` Compose service and a `nedra.zip`/`www.nedra.zip` Caddy site block on the lab host (`/root/lab`), reusing the existing `security_headers`/`common-encode`/`rate_limit` imports, and verify `docker compose config -q` passes without touching the existing `nedra-backend`/`nedra-frontend` service definitions or the `pass.nlab.ltd` block
-- [ ] 3.3 Before mutating the shared host, verify no active `buildkitd`/`compose up|pull|down|restart|create` process belongs to an unrelated project
+- [x] 3.1 Confirm Cloudflare DNS for `nedra.zip`/`www.nedra.zip` still resolves to the lab's public IP (already created, DNS-only) and verify with a direct DNS lookup — verified from both the agent host and the lab host via `socket.getaddrinfo`: both `nedra.zip` and `www.nedra.zip` resolve to `46.72.31.17`.
+- [x] 3.2 Add a `nedra-land` Compose service and a `nedra.zip`/`www.nedra.zip` Caddy site block on the lab host (`/root/lab`), reusing the existing `security_headers`/`common-encode`/`rate_limit` imports, and verify `docker compose config -q` passes without touching the existing `nedra-backend`/`nedra-frontend` service definitions or the `pass.nlab.ltd` block — added `/root/lab/nedra-land/compose.yaml` (new dir, nginx-static convention mirrored from `welding-table-generator`) and an additive-only `nedra.zip, www.nedra.zip { import security_headers; import common-encode; import rl nedra_land 300; reverse_proxy nedra-land:80 }` block appended to the end of `caddy/Caddyfile`. `docker compose -f nedra-land/compose.yaml config -q` passes; `caddy validate` of the candidate Caddyfile passes; diff shows +7 lines only (the new block), zero lines touched in `pass.nlab.ltd`/`nedra-backend`/`nedra-frontend`. Not committed/pushed — staged for the coordinator's live cutover.
+- [x] 3.3 Before mutating the shared host, verify no active `buildkitd`/`compose up|pull|down|restart|create` process belongs to an unrelated project — `ps aux` showed none at prep time and again right before finishing.
 - [ ] 3.4 Deploy the `nedra-land` service and reload Caddy, then verify `https://nedra.zip` and `https://www.nedra.zip` serve the built landing page over valid HTTPS
 - [ ] 3.5 Verify `https://pass.nlab.ltd` is unaffected (same containers, same digests, same response) after the deploy
 
