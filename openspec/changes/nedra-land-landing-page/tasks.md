@@ -8,11 +8,11 @@
 
 ## 2. Implementation
 
-- [ ] 2.1 Scaffold the static site in `WEBzaytsev/Nedra-land` from the approved design (HTML/CSS/minimal JS, lightweight bundler such as Vite is fine) and verify `npm run build` (or equivalent) produces a `dist/`-style output
-- [ ] 2.2 Implement all content sections from task 1.1 and verify each spec scenario's content is present on the built page
-- [ ] 2.3 Wire the primary CTA to `https://pass.nlab.ltd` and the source-code link to `https://github.com/WEBzaytsev/Nedra` and verify both links resolve to the intended destination
-- [ ] 2.4 Apply the approved responsive/accessible layout and verify no horizontal overflow at mobile (~375px), tablet and desktop widths, and that keyboard-only navigation reaches and activates every CTA with a visible focus state
-- [ ] 2.5 Add a minimal `Dockerfile` (static build stage + `nginx:alpine` runtime stage) and verify the image builds and serves the site locally on a throwaway port
+- [x] 2.1 Scaffold the static site in `WEBzaytsev/Nedra-land` from the approved design (HTML/CSS/minimal JS, lightweight bundler such as Vite is fine) and verify `npm run build` (or equivalent) produces a `dist/`-style output — plain HTML/CSS (no bundler needed for a single static page), `npm run build` copies `src/` to `dist/`; verified `dist/index.html` + `dist/styles.css` + `dist/fonts/` produced.
+- [x] 2.2 Implement all content sections from task 1.1 and verify each spec scenario's content is present on the built page — header/hero/features/security/closing-CTA/footer all ported from the approved mockup verbatim; verified by reading `dist/index.html` against `content-outline.md`.
+- [x] 2.3 Wire the primary CTA to `https://pass.nlab.ltd` and the source-code link to `https://github.com/WEBzaytsev/Nedra` and verify both links resolve to the intended destination — verified via headless Chromium reading the rendered DOM: all 11 `a[href]` elements resolve to `https://pass.nlab.ltd/` or `https://github.com/WEBzaytsev/Nedra`.
+- [x] 2.4 Apply the approved responsive/accessible layout and verify no horizontal overflow at mobile (~375px), tablet and desktop widths, and that keyboard-only navigation reaches and activates every CTA with a visible focus state — verified in a real headless-Chromium browser: `scrollWidth === clientWidth` at 375px/768px/1440px (no horizontal overflow), and a full Tab walk hit all 11 interactive elements in order with a visible double box-shadow focus ring on each.
+- [x] 2.5 Add a minimal `Dockerfile` (static build stage + `nginx:alpine` runtime stage) and verify the image builds and serves the site locally on a throwaway port — `docker build .` succeeded; `docker run -p 18080:80` + `curl localhost:18080` returned HTTP 200 with the expected `<title>`.
 
 ## 3. Deploy
 
