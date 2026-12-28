@@ -22,4 +22,4 @@
 - [x] 4.1 RU and EN strings, no unused or missing keys; docs name the real screens
 - [x] 4.2 Lint, format, unit tests, web and Desktop builds
 - [x] 4.3 Walk through every scenario in a real browser at 1440, 1024 and 390 px, light and dark; no console errors, no horizontal overflow
-- [ ] 4.4 Pull request with screenshots
+- [x] 4.4 Screenshots approved by the owner, pull request opened (Nedra #6)
