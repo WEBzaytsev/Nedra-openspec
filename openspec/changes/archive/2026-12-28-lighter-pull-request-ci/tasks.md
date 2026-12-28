@@ -15,4 +15,4 @@
 
 ## 4. After approval
 
-- [ ] 4.1 Merge, dispatch the Desktop workflow once by hand on main and confirm all six platforms still run; archive this change.
+- [x] 4.1 Merge, dispatch the Desktop workflow once by hand on main and confirm all six platforms still run; archive this change. — merged as PR #3; manual dispatch of Desktop on main expanded to all six platforms (run 52307960979, cancelled after the jobs started to save minutes).
