@@ -25,4 +25,4 @@ None.
 
 ## Impact
 
-`backend/crud/connections.py`, `desktop/core/desktop_core/native_files.py`, `desktop/src-tauri`, `frontend/src/platform`, extension messages, docs. No schema change. Release 6.0.1.
+`backend/crud/connections.py`, `desktop/core/desktop_core/native_files.py`, `desktop/src-tauri`, `frontend/src/platform`, extension messages, docs. No schema change. Release 6.1.0.
