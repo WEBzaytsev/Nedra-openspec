@@ -30,7 +30,7 @@ OpenSpec store: `nedra-openspec`. Application repo: `/home/hermes/nedra` (`WEBza
 ## 6. Integration and review
 
 - [x] 6.1 On one merged tree: backend import and lint, frontend lint/test/build, extension build, `cargo check`, a Docker Compose run of the production images built locally, the repository search from the spec, and the 1.5 conversion proof. Record the results with the tree SHA. — tree `594c677193063c1e82739cdbafef8b41e7bf2f2c` (commit `1714faf`, base `dc4730b` = `origin/main`): backend ruff + format + imports + 12 unit tests; frontend lint, tests, build; extension `npm run build` (chromium + firefox), typecheck, lint; `cargo check`; both production images built from the tree and run with Docker Compose (project `nedra-t58`, then removed with its volume); repository search as in 5.1; the 1.5 conversion proof above.
-- [ ] 6.2 Open a PR from the integrated branch with green required checks, and request an independent review against `specs/account-authentication/spec.md`. Do not merge, release, deploy or archive.
+- [x] 6.2 Open a PR from the integrated branch with green required checks, and request an independent review against `specs/account-authentication/spec.md`. Do not merge, release, deploy or archive. — PR https://github.com/WEBzaytsev/Nedra/pull/1 (head `1714faf`, tree `594c677193063c1e82739cdbafef8b41e7bf2f2c`): all 12 checks pass (Backend, Frontend amd64/arm64, Images amd64/arm64, desktop linux-x64/arm64, macos-x64/arm64, windows-x64/arm64, GitGuardian); the repository has no required-check rule. Independent review requested; not merged, released, deployed or archived.
 
 ## 7. After approval (separate gated step)
 
