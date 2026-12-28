@@ -35,7 +35,7 @@ The sidebar SHALL list all entries, favorites, password check, trash, the user's
 
 #### Scenario: Narrow screen
 
-- **WHEN** the screen is narrower than 1080 px
+- **WHEN** the screen is narrower than 980 px
 - **THEN** the same items are available from the menu button
 
 ### Requirement: Entries are managed beside the list
