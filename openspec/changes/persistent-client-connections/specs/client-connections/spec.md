@@ -79,7 +79,7 @@ A Desktop that holds a valid grant for the saved origin SHALL, on launch, reconn
 
 ### Requirement: Master password remains the only unlock
 
-No grant, ticket, connection record or approval SHALL open a vault session by itself. A session SHALL be opened only by the master password (or by the existing recovery flows). A ticket SHALL be single-use and valid for 60 seconds.
+No grant, ticket, connection record or approval SHALL open a vault session by itself. A session SHALL be opened only by the master password (or by the existing recovery flows). A ticket SHALL be single-use and valid for 60 seconds; the Desktop window SHALL trade it on load for a window key that binds every sign-in of that window to the connection for as long as the window stays open.
 
 #### Scenario: Grant without password
 
@@ -96,6 +96,21 @@ No grant, ticket, connection record or approval SHALL open a vault session by it
 - **WHEN** the master password is wrong
 - **THEN** the generic invalid-login response is returned and no session opens
 
+#### Scenario: Sign-in long after the window opened
+
+- **WHEN** the sign-in form has been open for more than 60 seconds, or the password was wrong before, and then the correct password is entered
+- **THEN** a FULL session is opened bound to the connection
+
+#### Scenario: Sign-in after lock
+
+- **WHEN** the vault was locked or idled out and the user signs in again in the same window
+- **THEN** the new session is bound to the same connection and revoking it ends that session
+
+#### Scenario: Window key no longer valid
+
+- **WHEN** a sign-in carries a window key the server does not know (connection revoked, server restarted)
+- **THEN** the server answers `revoked`, no session opens and the window asks to be reopened
+
 #### Scenario: Unlock binds the session
 
 - **WHEN** the master password is correct
@@ -103,7 +118,7 @@ No grant, ticket, connection record or approval SHALL open a vault session by it
 
 #### Scenario: Ticket with another user's name
 
-- **WHEN** a sign-in carries a valid ticket but a username that is not the connection's owner
+- **WHEN** a sign-in carries a valid window key but a username that is not the connection's owner
 - **THEN** it is refused with the same answer as a wrong password and no session is opened
 
 ### Requirement: Connections screen in the web client
