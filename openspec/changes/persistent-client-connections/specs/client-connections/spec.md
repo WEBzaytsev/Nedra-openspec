@@ -21,7 +21,7 @@ A Desktop that has no connection for an instance SHALL ask for the instance link
 #### Scenario: Approve
 
 - **WHEN** the user enters the instance link in Desktop and approves the request in the web client after comparing the match codes
-- **THEN** a connection of kind `desktop` is created, Desktop stores its grant in the OS credential store, and the server window opens on the master-password form
+- **THEN** a connection of kind `desktop` is created, Desktop stores its grant in the OS credential store, and the server window opens on the sign-in form (username and master password)
 
 #### Scenario: Decline or expiry
 
@@ -31,7 +31,7 @@ A Desktop that has no connection for an instance SHALL ask for the instance link
 #### Scenario: Approval does not unlock
 
 - **WHEN** a request is approved
-- **THEN** no vault session is opened for Desktop until the master password is entered in the Desktop window
+- **THEN** no vault session is opened for Desktop until the username and master password are entered in the Desktop window
 
 #### Scenario: Approval needs an unlocked web client
 
@@ -50,12 +50,12 @@ A Desktop that holds a valid grant for the saved origin SHALL, on launch, reconn
 #### Scenario: Launch after close
 
 - **WHEN** the user closed the app earlier and starts it again
-- **THEN** the server window opens on the master-password form and the connection's last-used time is updated
+- **THEN** the server window opens on the sign-in form (username and master password) and the connection's last-used time is updated
 
 #### Scenario: Launch after lock or idle end
 
 - **WHEN** the vault was locked, idled out or reached the session ceiling
-- **THEN** the window shows the master-password form and the connection is not forgotten
+- **THEN** the window shows the sign-in form and the connection is not forgotten
 
 #### Scenario: Disconnect
 
@@ -70,7 +70,7 @@ A Desktop that holds a valid grant for the saved origin SHALL, on launch, reconn
 #### Scenario: Server restarted meanwhile
 
 - **WHEN** the server restarted since the last launch
-- **THEN** the grant still works and the user enters the master password
+- **THEN** the grant still works and the user signs in with username and master password
 
 #### Scenario: No credential store
 
@@ -100,6 +100,11 @@ No grant, ticket, connection record or approval SHALL open a vault session by it
 
 - **WHEN** the master password is correct
 - **THEN** a FULL session is opened bound to that connection and its last-used time is updated
+
+#### Scenario: Ticket with another user's name
+
+- **WHEN** a sign-in carries a valid ticket but a username that is not the connection's owner
+- **THEN** it is refused with the same answer as a wrong password and no session is opened
 
 ### Requirement: Connections screen in the web client
 
