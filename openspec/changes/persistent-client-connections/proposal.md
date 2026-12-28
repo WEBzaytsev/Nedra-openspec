@@ -18,7 +18,7 @@ Users need to connect a client once, have it come back on later launches without
 - The extension joins the same model: a connection record is created at its first unlock and its sessions carry the connection id. It receives no grant.
 - A different server URL is a different connection; the grant for the old URL is dropped when the user changes server.
 - Remove the superseded paths in the same change: the Desktop approval that opens a FULL session, `GET/DELETE /extension/sessions…`, the `desktop:<request>` client string and the Desktop-only revoke on the approval page. Existing extension pairings and Desktop approvals are in memory only, so nothing is migrated: they end at the server restart that deploys this change and are re-created on next use.
-- SQLite schema gains one table, `client_connections` (see design, open decision D2 for the schema number).
+- SQLite schema gains one table, `client_connections` in schema 11, together with the hardware-factor removal (see design D2).
 
 Not changed: master-password login, recovery codes, administrator reset, forced temporary-password change, ACLs, MCP service accounts, backup format, the local (non-server) Desktop mode and its extension binding, the extension's session token storage.
 

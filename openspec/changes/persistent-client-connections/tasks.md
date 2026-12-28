@@ -1,6 +1,6 @@
 # Tasks
 
-OpenSpec store: `nedra-openspec`. Application repo: `/home/hermes/nedra` (`WEBzaytsev/Nedra`). Start only after the three removal branches of `remove-hardware-factors-and-device-unlock` are merged and the open decisions D1–D7 in `design.md` are answered; tasks below implement the defaults and are adjusted to the answers. Stop at an open PR with green checks; merge, release, deploy and archive are separate steps after approval. Split by layer: backend → frontend → desktop → extension → docs → integration.
+OpenSpec store: `nedra-openspec`. Application repo: `/home/hermes/nedra` (`WEBzaytsev/Nedra`). Start only after the three removal branches of `remove-hardware-factors-and-device-unlock` are merged and before release 6.0.0; tasks implement decisions D1–D7 in `design.md`. Stop at an open PR with green checks; merge, release, deploy and archive are separate steps after approval. Split by layer: backend → frontend → desktop → extension → docs → integration.
 
 ## 1. Backend
 
