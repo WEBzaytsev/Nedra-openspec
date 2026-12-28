@@ -2,7 +2,7 @@
 
 ## 1. Workflow
 
-- [x] 1.1 In `.github/workflows/desktop.yml` add a job that outputs the platform list by `github.event_name` (`pull_request` → linux-x64 only; `workflow_dispatch` and `workflow_call` → all six) and make the build matrix read it with `fromJSON`. Verify by parsing the workflow and evaluating the selection for each of the three events. — PR WEBzaytsev/Nedra#3 (4 коммита→1: ветка wt/t_7970fc2c); отбор по событию: pull_request→[linux-x64], workflow_dispatch и workflow_call→все шесть (прогон шага локально)
+- [x] 1.1 In `.github/workflows/desktop.yml` add a job that outputs the platform list by `github.event_name` (`pull_request` → linux-x64 only; `workflow_dispatch` and `workflow_call` → all six) and make the build matrix read it with `fromJSON`. Verify by parsing the workflow and evaluating the selection for each of the three events. — PR WEBzaytsev/Nedra#3; отбор по событию: pull_request→[linux-x64], workflow_dispatch и workflow_call→все шесть (прогон шага локально)
 - [x] 1.2 Confirm `release.yml` still gets all six artifacts: diff shows no change to its inputs or to `publish`. — git diff origin/main -- .github/workflows/release.yml пуст; inputs и publish не менялись
 
 ## 2. Repository settings
