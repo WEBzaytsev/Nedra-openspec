@@ -12,8 +12,8 @@
 
 ## 3. Review
 
-- [ ] 3.1 Open a PR to main with green required checks and request independent review. Do not merge, tag, release or archive.
+- [x] 3.1 Open a PR to main with green required checks and request independent review. Do not merge, tag, release or archive. Evidence: PR #2.
 
 ## 4. After approval (separate gated step)
 
-- [ ] 4.1 Merge before the 6.0.0 release; after 6.0.0 is published, download both zips and `SHA256SUMS` from the real release, verify with `sha256sum -c`, load the Chromium zip unpacked in headless Chrome and confirm it starts; then archive this change.
+- [x] 4.1 Merge before the 6.0.0 release; after 6.0.0 is published, download both zips and `SHA256SUMS` from the real release, verify with `sha256sum -c`, load the Chromium zip unpacked in headless Chrome and confirm it starts; then archive this change. Evidence: v6.0.0 zips match SHA256SUMS; the Chromium zip starts unpacked in headless Chromium and shows its popup.

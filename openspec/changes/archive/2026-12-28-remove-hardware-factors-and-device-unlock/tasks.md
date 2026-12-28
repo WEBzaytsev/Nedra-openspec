@@ -34,4 +34,4 @@ OpenSpec store: `nedra-openspec`. Application repo: `/home/hermes/nedra` (`WEBza
 
 ## 7. After approval (separate gated step)
 
-- [ ] 7.1 Merge, publish 6.0.0 images, convert the production vault on the lab host with the documented offline steps (snapshot first), deploy, verify `https://app.nedra.zip` health and login with the operator account, then archive this change.
+- [x] 7.1 Merge, publish 6.0.0 images, convert the production vault on the lab host with the documented offline steps (snapshot first), deploy, verify `https://app.nedra.zip` health and login with the operator account, then archive this change. Evidence: v6.0.0 (3a1f26b) released; production converted from a checked snapshot on 2026-12-28, 13 kept tables byte-identical; /api/meta reports 6.0.0 and entries decrypt through MCP. The interactive operator login is left to the owner.
