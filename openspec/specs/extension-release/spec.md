@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change publish-extension-release-assets. Update Purpose after archive.
+Defines which browser extension packages every release publishes and how a user can verify them.
 
 ## Requirements
 

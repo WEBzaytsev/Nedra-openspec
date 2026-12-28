@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change remove-hardware-factors-and-device-unlock. Update Purpose after archive.
+Defines how people and service accounts prove who they are and open a vault, and which unlock methods do not exist.
 
 ## Requirements
 

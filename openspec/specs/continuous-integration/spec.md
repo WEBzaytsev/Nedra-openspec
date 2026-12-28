@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change lighter-pull-request-ci. Update Purpose after archive.
+Defines which checks run on pull requests, on schedule and on release, so that problems are caught without the cost of the full platform matrix on every change.
 
 ## Requirements
 

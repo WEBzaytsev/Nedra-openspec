@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change persistent-client-connections. Update Purpose after archive.
+Defines how Desktop apps and browser extensions stay connected to a server across restarts, how they sign in, and how a user sees and revokes them.
 
 ## Requirements
 

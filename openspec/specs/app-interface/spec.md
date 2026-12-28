@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change rework-app-navigation-and-entry-flows. Update Purpose after archive.
+Defines how the web and Desktop interface is organized: places and their addresses, working with entries beside the list, undo and confirmation, and settings, so that every task has a way forward and back.
 
 ## Requirements
 
