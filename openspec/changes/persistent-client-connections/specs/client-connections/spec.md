@@ -96,6 +96,11 @@ No grant, ticket, connection record or approval SHALL open a vault session by it
 - **WHEN** the master password is wrong
 - **THEN** the generic invalid-login response is returned and no session opens
 
+#### Scenario: Password change or recovery in the Desktop window
+
+- **WHEN** the user changes the password or signs in with a recovery code in the Desktop window
+- **THEN** the new session is bound to the same connection and ends when the connection is revoked
+
 #### Scenario: Sign-in long after the window opened
 
 - **WHEN** the sign-in form has been open for more than 60 seconds, or the password was wrong before, and then the correct password is entered
