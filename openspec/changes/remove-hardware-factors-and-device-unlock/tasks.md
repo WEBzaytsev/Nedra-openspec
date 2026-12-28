@@ -16,7 +16,7 @@ OpenSpec store: `nedra-openspec`. Application repo: `/home/hermes/nedra` (`WEBza
 
 ## 3. Extension
 
-- [ ] 3.1 Remove security-key and device-unlock strings from `_locales/{en,ru}/messages.json` and any popup/background branch that handled the "needs a security key" handoff. Verify the extension builds and connects to a local backend through the approval flow. — open: strings and branch removed and `npm run build`, typecheck and lint pass on the merged tree, but pairing a loaded extension with a local backend through the approval flow was not exercised.
+- [x] 3.1 Remove security-key and device-unlock strings from `_locales/{en,ru}/messages.json` and any popup/background branch that handled the "needs a security key" handoff. Verify the extension builds and connects to a local backend through the approval flow. — extension built from the merged tree (`npm run build`, typecheck, lint pass), loaded into headless Chromium against the production images: with the server configured the popup offers "Unlock in Nedra", the handoff tab opens the vault, after login the screen "Connect Nedra extension / Connect Chromium" appears, the backend log shows `POST /extension/handoffs/start`, `approve`, `redeem` and `/extension/session` all 200, the handoff tab closes and the popup shows the unlocked search view. No security-key text anywhere in the flow. The only change for the test: a scratch copy of the build with `http://localhost/*` moved into `host_permissions`, because headless Chromium cannot answer the permission prompt.
 
 ## 4. Frontend
 
@@ -25,7 +25,7 @@ OpenSpec store: `nedra-openspec`. Application repo: `/home/hermes/nedra` (`WEBza
 
 ## 5. Docs, release and CI
 
-- [x] 5.1 Update `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `docs/{VAULT_FORMAT,UPDATING,EXTENSION}.md` (tables and key-hierarchy text, schema 11, removed flows and troubleshooting lines), add a 6.0.0 CHANGELOG entry (history entries stay), bump versions to 6.0.0 in the files the 5.0.8 release commit `aeba3fc` touched, and remove removed-feature steps from `.github/workflows/*`. Verify the repository search from the spec returns nothing outside CHANGELOG. — merged tree: search for `webauthn|fido2|security_key|securityKey|device_unlock|deviceUnlock|biometric|Secure Enclave|Touch ID|WEBAUTHN_RP_IDS` finds matches only in `CHANGELOG.md` history and in `docs/UPDATING.md`, whose conversion procedure must name the four tables (see PR notes: the spec scenario needs an exception for that file); versions are 6.0.0 (`/api/meta` reports 6.0.0).
+- [x] 5.1 Update `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `docs/{VAULT_FORMAT,UPDATING,EXTENSION}.md` (tables and key-hierarchy text, schema 11, removed flows and troubleshooting lines), add a 6.0.0 CHANGELOG entry (history entries stay), bump versions to 6.0.0 in the files the 5.0.8 release commit `aeba3fc` touched, and remove removed-feature steps from `.github/workflows/*`. Verify the repository search from the spec returns nothing outside CHANGELOG. — merged tree: search for `webauthn|fido2|security_key|securityKey|device_unlock|deviceUnlock|biometric|Secure Enclave|Touch ID|WEBAUTHN_RP_IDS` finds matches only in `CHANGELOG.md` history and in the table names of the conversion procedure in `docs/UPDATING.md` (lines 62 and 85-88); the spec requirement and scenario now name that one exception, because the procedure the same spec requires cannot verify and drop the tables without naming them; versions are 6.0.0 (`/api/meta` reports 6.0.0).
 
 ## 6. Integration and review
 

@@ -78,12 +78,12 @@ New vaults SHALL be created at SQLite schema 11 without `user_security_keys`, `u
 
 ### Requirement: Removed code and dependencies are gone
 
-The repository SHALL contain no WebAuthn, FIDO2, security-key, device-unlock, biometric, Secure Enclave or Touch ID code, strings, documentation, configuration, dependency or CI step, except historical CHANGELOG entries.
+The repository SHALL contain no WebAuthn, FIDO2, security-key, device-unlock, biometric, Secure Enclave or Touch ID code, strings, documentation, configuration, dependency or CI step, except historical CHANGELOG entries and the offline conversion procedure in `docs/UPDATING.md`, which must name the four removed tables to verify and drop them.
 
 #### Scenario: Repository search
 
 - **WHEN** the tree is searched for `webauthn`, `fido2`, `security_key`, `securityKey`, `device_unlock`, `deviceUnlock`, `biometric`, `Secure Enclave`, `Touch ID`, `WEBAUTHN_RP_IDS`
-- **THEN** no match remains outside `CHANGELOG.md` history
+- **THEN** no match remains outside `CHANGELOG.md` history and the table names inside the conversion procedure in `docs/UPDATING.md`
 
 #### Scenario: Builds
 
