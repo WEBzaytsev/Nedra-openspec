@@ -59,7 +59,7 @@ A Desktop that holds a valid grant for the saved origin SHALL, on launch, reconn
 
 #### Scenario: Disconnect
 
-- **WHEN** the user chooses Disconnect
+- **WHEN** the user chooses Disconnect or closes the server window
 - **THEN** the window closes and the session is locked, the grant stays valid and the next launch reconnects as above
 
 #### Scenario: Forget server
@@ -168,6 +168,7 @@ Revoking a connection SHALL, in one step, mark it revoked, make its grant unusab
 
 - **WHEN** Desktop presents the grant of a revoked connection
 - **THEN** the server answers `revoked`, Desktop removes its credential-store entry and shows link entry without an error banner
+- **AND** later launches show link entry and open the browser only after the user connects
 
 #### Scenario: Unknown or foreign id
 
