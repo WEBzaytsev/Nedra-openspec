@@ -83,6 +83,11 @@ A Desktop that holds a valid grant for the saved origin SHALL, on launch, reconn
 - **WHEN** the platform offers no credential store
 - **THEN** no grant is saved, the user is told that the connection will not be remembered, and each launch runs the full approval
 
+#### Scenario: Switch to the local vault
+
+- **WHEN** a user with a saved server chooses the local vault
+- **THEN** later launches open the local vault, and the server screen still offers the last address and Forget server
+
 ### Requirement: Master password remains the only unlock
 
 No grant, ticket, connection record or approval SHALL open a vault session by itself. A session SHALL be opened only by the master password (or by the existing recovery flows). A ticket SHALL be single-use and valid for 60 seconds; the Desktop window SHALL trade it on load for a window key that binds every sign-in of that window to the connection for as long as the window stays open.
@@ -209,6 +214,11 @@ A browser extension SHALL appear on the Connections screen as a connection of ki
 
 - **WHEN** the browser restarts
 - **THEN** the record stays, its state is Password needed, and no grant is required or stored
+
+#### Scenario: Unlock after revoke
+
+- **WHEN** a revoked extension unlocks with the correct username and master password
+- **THEN** a fresh connection record replaces the revoked one and works normally
 
 ### Requirement: Server URL change
 

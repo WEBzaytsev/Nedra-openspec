@@ -4,4 +4,4 @@
 - [x] 1.2 Entry data and side block; access and history in the block.
 - [x] 1.3 Access in the form for a new entry, kept in the draft.
 - [x] 2.1 Browser scenarios on the production image, phone and wide screen.
-- [ ] 2.2 Release 6.1.0, update app.nedra.zip.
+- [x] 2.2 Release 6.1.0, update app.nedra.zip.

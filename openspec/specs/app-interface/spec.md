@@ -25,6 +25,11 @@ Every place and every open entry SHALL have its own address. Browser Back SHALL 
 - **WHEN** the address names an entry that does not exist or is not accessible
 - **THEN** the pane says so and offers to return to the list
 
+#### Scenario: Lock and sign in again
+
+- **WHEN** the vault locks while a folder, favorites, password check, trash, a user, a group or a settings section is open and the user signs in again
+- **THEN** the same place is shown
+
 ### Requirement: Navigation holds places only
 
 The sidebar SHALL list all entries, favorites, password check, trash, the user's folders, users (administrators only) and settings. One-off operations and account settings SHALL NOT be sidebar items.
@@ -46,7 +51,7 @@ The sidebar SHALL list all entries, favorites, password check, trash, the user's
 
 ### Requirement: Entries are managed beside the list
 
-Viewing, creating, editing, access management and password history SHALL happen in the entry pane next to the list, or in its place on narrow screens, without dialogs.
+Viewing, creating, editing, access management and password history SHALL happen in the entry pane next to the list, or in its place on narrow screens, without dialogs. On screens wide enough for a list and a pane, access management and password history SHALL open beside the entry data and SHALL NOT replace it.
 
 #### Scenario: Copy from the list
 
@@ -77,6 +82,11 @@ Viewing, creating, editing, access management and password history SHALL happen 
 
 - **WHEN** the user has read access only
 - **THEN** no editing, access or deletion action is offered
+
+#### Scenario: Manage access on a wide screen
+
+- **WHEN** the owner opens access management or password history of an open entry
+- **THEN** it takes the place of the folder and access block, the sign-in data stays visible, and closing it returns to the entry
 
 ### Requirement: Reversible actions do not ask
 
@@ -139,6 +149,16 @@ Password and recovery code, connections, import and backup, language and theme, 
 - **WHEN** an import completes
 - **THEN** the result is shown on the page with a link to the entries
 
+#### Scenario: Wrong password for a Desktop backup
+
+- **WHEN** the user enters a wrong master password for a backup in the local Desktop vault
+- **THEN** the error is shown before the save window opens
+
+#### Scenario: Backup save window closed
+
+- **WHEN** the user closes the save window without choosing a file
+- **THEN** no file is created, no error is shown and the entered password stays in the form
+
 ### Requirement: Users and groups are pages
 
 Each user and group SHALL have a page with its properties and actions.
@@ -161,3 +181,41 @@ At 390 px every action SHALL be reachable without horizontal scrolling, with Bac
 
 - **WHEN** an entry is open at 390 px
 - **THEN** it takes the whole screen and Back at the bottom returns to the list
+
+### Requirement: Screen width shows entry data
+
+With no entry open, the list SHALL take the whole width and show login, site, folder and date of change; the password check SHALL also show the issue. An open entry SHALL use the pane width for its data and SHALL show its folder, access, tags and date of change as one block.
+
+#### Scenario: Nothing selected
+
+- **WHEN** no entry is open on a wide screen
+- **THEN** no empty pane is shown and the list takes its place
+
+#### Scenario: Open and close an entry
+
+- **WHEN** the user opens an entry from the wide list and closes it again
+- **THEN** its row stays in view both times
+
+#### Scenario: Who can see the entry
+
+- **WHEN** the owner opens an entry
+- **THEN** the entry names the users with direct access and, if the owner manages the folder, everyone who has access through it
+
+### Requirement: Access at creation
+
+The form for a new entry SHALL let the user choose who gets access and with which permission and expiry, and SHALL show who gets access through the chosen folder. Access SHALL be granted right after the entry is created.
+
+#### Scenario: Create and share
+
+- **WHEN** the user picks people in the form and creates the entry
+- **THEN** the created entry opens and lists their access
+
+#### Scenario: Draft
+
+- **WHEN** the page is reloaded before the entry is created
+- **THEN** the chosen people are restored with the draft
+
+#### Scenario: Access could not be granted
+
+- **WHEN** the entry is created but access for someone is refused
+- **THEN** the entry is kept, and a message names the people who did not get access
