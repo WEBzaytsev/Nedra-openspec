@@ -1,8 +1,15 @@
-## MODIFIED Requirements
+## REMOVED Requirements
 
 ### Requirement: Extension uses the same connection model
 
-A browser extension SHALL appear on the Connections screen as a connection of kind `extension`, identified by its `installId`. The record SHALL be created only when a signed-in user allows the browser on the web client's approval screen, the same screen Desktop uses. Every extension session SHALL carry its connection id. The username and master password SHALL unlock only an extension with a record that is not revoked. The extension SHALL NOT receive a grant and SHALL keep its current token storage.
+**Reason**: A password sign-in no longer creates a connection; approval on the site does.
+**Migration**: Connect the extension once more and choose Allow on the site.
+
+## ADDED Requirements
+
+### Requirement: Extension connects by approval on the site
+
+A connection of kind `extension`, identified by its `installId`, SHALL be created only when a signed-in user allows the browser on the web client's approval screen, the same screen Desktop uses.
 
 #### Scenario: Connect
 
@@ -18,6 +25,10 @@ A browser extension SHALL appear on the Connections screen as a connection of ki
 
 - **WHEN** a browser that was never allowed sends the correct username and master password
 - **THEN** the server answers `revoked`, opens no session and creates no connection
+
+### Requirement: Extension sessions follow the connection
+
+Every extension session SHALL carry its connection id. The username and master password SHALL unlock only an extension whose connection is not revoked. The extension SHALL NOT receive a grant and SHALL keep its token in memory-only browser storage.
 
 #### Scenario: Repeated unlock
 
@@ -38,4 +49,3 @@ A browser extension SHALL appear on the Connections screen as a connection of ki
 
 - **WHEN** a revoked extension sends the correct username and master password
 - **THEN** no session opens and the extension offers Connect; allowing it again replaces the revoked record with a new one
-
